@@ -17,7 +17,7 @@ Sample: 1967-02 to 2026-11, 718 months. Returns in excess of 3-month T-bills, ne
 
 ## Sharpe ratio by period
 
-|  | 1962-1981 rising rates | 1982-2020 falling rates | 2021-today |
+|  | Start-1981 rising rates | 1982-2020 falling rates | 2021-today |
 |---|---|---|---|
 | Buy and hold | -0.35 | 0.57 | -0.69 |
 | Trend 12m long/flat | 0.00 | 0.54 | -0.71 |
@@ -39,10 +39,10 @@ Latest: 0.34. Average 1965-1999: 0.31; 2000-2020: -0.33; 2021-today: 0.27.
   "primary_variant": "Combined trend + slope (primary)",
   "n_variants_tried": 7,
   "psr_primary_vs_0": 0.999226559043785,
-  "dsr_primary": 0.9510921742766623,
+  "dsr_primary": 0.9510921742766624,
   "psr_buy_and_hold_vs_0": 0.9392420202708727,
-  "diff_vs_buy_and_hold_ann": 0.006202318948447903,
-  "diff_t_stat": 1.0254712094795326,
+  "diff_vs_buy_and_hold_ann": 0.006202318948447898,
+  "diff_t_stat": 1.025471209479532,
   "sample_start": "1967-02-28",
   "sample_end": "2026-11-30"
 }

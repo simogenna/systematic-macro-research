@@ -6,22 +6,22 @@ Factors: Mkt-RF, SMB, HML, RMW, CMA, Mom, TERM. Sample 1963-07 to 2026-10; each 
 
 | strategy | alpha_ann | t_alpha | r2 | beta_Mkt-RF | beta_TERM | months |
 |---|---|---|---|---|---|---|
-| 60/40 portfolio | 0.0% | 9.75 | 1.00 | 0.60 | 0.40 | 760 |
-| Regime factor rotation (note 001) | -0.6% | -1.62 | 0.88 | -0.01 | 0.02 | 520 |
+| 60/40 portfolio | 0.0% | n/a | 1.00 | 0.60 | 0.40 | 760 |
+| Regime factor rotation (note 001) | -0.2% | -0.68 | 0.84 | -0.02 | 0.02 | 759 |
 | Duration timing (note 002) | 1.2% | 2.93 | 0.69 | -0.02 | 0.56 | 717 |
 
 ## All betas
 
 | strategy | beta_Mkt-RF | beta_SMB | beta_HML | beta_RMW | beta_CMA | beta_Mom | beta_TERM |
 |---|---|---|---|---|---|---|---|
-| 60/40 portfolio | 0.60 | -0.00 | -0.00 | -0.00 | 0.00 | 0.00 | 0.40 |
-| Regime factor rotation (note 001) | -0.01 | 0.24 | 0.14 | 0.14 | 0.27 | 0.27 | 0.02 |
+| 60/40 portfolio | 0.60 | 0.00 | 0.00 | 0.00 | -0.00 | -0.00 | 0.40 |
+| Regime factor rotation (note 001) | -0.02 | 0.19 | 0.18 | 0.13 | 0.24 | 0.29 | 0.02 |
 | Duration timing (note 002) | -0.02 | -0.01 | 0.01 | 0.03 | -0.02 | 0.03 | 0.56 |
 
 ## Risk attribution (share of variance)
 
 |  | Mkt-RF | SMB | HML | RMW | CMA | Mom | TERM | Idiosyncratic |
 |---|---|---|---|---|---|---|---|---|
-| 60/40 portfolio | 87.5% | -0.0% | 0.0% | 0.0% | -0.0% | -0.0% | 12.5% | 0.0% |
-| Regime factor rotation (note 001) | 1.0% | 12.5% | 9.5% | 3.7% | 17.1% | 44.1% | 0.0% | 12.1% |
+| 60/40 portfolio | 87.5% | 0.0% | -0.0% | -0.0% | 0.0% | 0.0% | 12.5% | 0.0% |
+| Regime factor rotation (note 001) | 1.2% | 6.4% | 12.6% | 2.5% | 14.5% | 47.0% | 0.0% | 15.7% |
 | Duration timing (note 002) | -0.1% | 0.2% | -0.1% | 0.5% | 0.1% | 1.1% | 66.9% | 31.4% |

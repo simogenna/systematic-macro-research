@@ -48,13 +48,13 @@ Sample: 1963-07 to 2026-10, 760 months.
 
 |  | ann_return | ann_vol | sharpe | max_drawdown |
 |---|---|---|---|---|
-| Static equal weight | 3.4% | 5.2% | 0.66 | 15.4% |
-| sharpe_min24 | 3.2% | 6.3% | 0.50 | 19.4% |
-| sharpe_min36 | 3.2% | 6.3% | 0.51 | 19.4% |
-| sharpe_min60 | 3.2% | 6.3% | 0.50 | 19.4% |
-| top2_min24 | 4.0% | 8.6% | 0.46 | 26.9% |
-| top2_min36 | 4.0% | 8.6% | 0.46 | 26.9% |
-| top2_min60 | 3.9% | 8.6% | 0.46 | 26.9% |
+| Static equal weight | 3.8% | 4.6% | 0.82 | 15.4% |
+| sharpe_min24 | 3.8% | 5.9% | 0.64 | 19.4% |
+| sharpe_min36 | 3.9% | 5.8% | 0.67 | 19.4% |
+| sharpe_min60 | 3.6% | 5.5% | 0.66 | 19.4% |
+| top2_min24 | 4.3% | 7.7% | 0.55 | 26.9% |
+| top2_min36 | 4.4% | 7.7% | 0.57 | 26.9% |
+| top2_min60 | 4.1% | 7.3% | 0.57 | 26.9% |
 
 ## Primary test
 
@@ -62,11 +62,11 @@ Sample: 1963-07 to 2026-10, 760 months.
 {
   "primary_variant": "sharpe_min36",
   "n_variants_tried": 6,
-  "diff_ann_return": -0.0023961271299235546,
-  "diff_t_stat": -0.5821887106729505,
-  "psr_primary_vs_0": 0.9993297669184008,
-  "dsr_primary": 0.9987006423444403,
-  "sample_start": "1974-06-30",
+  "diff_ann_return": 0.0012142091894179106,
+  "diff_t_stat": 0.34823636288565246,
+  "psr_primary_vs_0": 0.9999996863100622,
+  "dsr_primary": 0.9999963571731637,
+  "sample_start": "1963-08-31",
   "sample_end": "2026-10-31"
 }
 ```

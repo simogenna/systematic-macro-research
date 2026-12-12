@@ -1,10 +1,10 @@
 {
-  "generated_utc": "2026-12-12 23:39",
+  "generated_utc": "2026-12-12 23:42",
   "data_through": {
     "factors": "2026-10-31",
     "indpro": "2026-10-31",
     "cpi": "2026-11-30",
-    "dgs10": "2026-12-31"
+    "dgs10": "2026-11-30"
   },
   "note001": {
     "sharpe_by_regime": {
@@ -77,31 +77,31 @@
     },
     "performance": {
       "ann_return": {
-        "Static equal weight": 0.0342,
-        "sharpe_min24": 0.0317,
-        "sharpe_min36": 0.0318,
-        "sharpe_min60": 0.0317,
-        "top2_min24": 0.0395,
-        "top2_min36": 0.0395,
-        "top2_min60": 0.0395
+        "Static equal weight": 0.0377,
+        "sharpe_min24": 0.0378,
+        "sharpe_min36": 0.0389,
+        "sharpe_min60": 0.036,
+        "top2_min24": 0.0429,
+        "top2_min36": 0.0437,
+        "top2_min60": 0.0412
       },
       "ann_vol": {
-        "Static equal weight": 0.0516,
-        "sharpe_min24": 0.0629,
-        "sharpe_min36": 0.0629,
-        "sharpe_min60": 0.0629,
-        "top2_min24": 0.0856,
-        "top2_min36": 0.0856,
-        "top2_min60": 0.0856
+        "Static equal weight": 0.0459,
+        "sharpe_min24": 0.0589,
+        "sharpe_min36": 0.0582,
+        "sharpe_min60": 0.0547,
+        "top2_min24": 0.0775,
+        "top2_min36": 0.0766,
+        "top2_min60": 0.0728
       },
       "sharpe": {
-        "Static equal weight": 0.6621,
-        "sharpe_min24": 0.5049,
-        "sharpe_min36": 0.505,
-        "sharpe_min60": 0.5046,
-        "top2_min24": 0.4616,
-        "top2_min36": 0.4619,
-        "top2_min60": 0.4613
+        "Static equal weight": 0.8204,
+        "sharpe_min24": 0.6417,
+        "sharpe_min36": 0.6681,
+        "sharpe_min60": 0.6575,
+        "top2_min24": 0.5542,
+        "top2_min36": 0.5713,
+        "top2_min60": 0.5662
       },
       "max_drawdown": {
         "Static equal weight": 0.1539,
@@ -121,11 +121,11 @@
     },
     "primary_variant": "sharpe_min36",
     "n_variants_tried": 6,
-    "diff_ann_return": -0.0023961271299235546,
-    "diff_t_stat": -0.5821887106729505,
-    "psr_primary_vs_0": 0.9993297669184008,
-    "dsr_primary": 0.9987006423444403,
-    "sample_start": "1974-06-30",
+    "diff_ann_return": 0.0012142091894179106,
+    "diff_t_stat": 0.34823636288565246,
+    "psr_primary_vs_0": 0.9999996863100622,
+    "dsr_primary": 0.9999963571731637,
+    "sample_start": "1963-08-31",
     "sample_end": "2026-10-31"
   },
   "note002": {
@@ -212,7 +212,7 @@
       }
     },
     "sharpe_by_period": {
-      "1962-1981 rising rates": {
+      "Start-1981 rising rates": {
         "Buy and hold": -0.347,
         "Trend 12m long/flat": 0.001,
         "Trend 12m long/short": 0.347,
@@ -243,19 +243,19 @@
         "Combined trend + slope (primary)": -0.754
       }
     },
-    "corr_latest": 0.3420112366439913,
+    "corr_latest": 0.3420112366439918,
     "corr_avg": {
-      "1965-1999": 0.31307406421541756,
-      "2000-2020": -0.3305060991817555,
-      "2021-": 0.2695212373847142
+      "1965-1999": 0.3130740642154176,
+      "2000-2020": -0.3305060991817549,
+      "2021-": 0.2695212373847145
     },
     "primary_variant": "Combined trend + slope (primary)",
     "n_variants_tried": 7,
     "psr_primary_vs_0": 0.999226559043785,
-    "dsr_primary": 0.9510921742766623,
+    "dsr_primary": 0.9510921742766624,
     "psr_buy_and_hold_vs_0": 0.9392420202708727,
-    "diff_vs_buy_and_hold_ann": 0.006202318948447903,
-    "diff_t_stat": 1.0254712094795326,
+    "diff_vs_buy_and_hold_ann": 0.006202318948447898,
+    "diff_t_stat": 1.025471209479532,
     "sample_start": "1967-02-28",
     "sample_end": "2026-11-30"
   },
@@ -263,19 +263,19 @@
     "regressions": {
       "60/40 portfolio": {
         "alpha_ann": 0.0,
-        "t_alpha": 9.7497,
+        "t_alpha": NaN,
         "r2": 1.0,
         "beta_Mkt-RF": 0.6,
         "beta_TERM": 0.4,
         "months": 760
       },
       "Regime factor rotation (note 001)": {
-        "alpha_ann": -0.0059,
-        "t_alpha": -1.619,
-        "r2": 0.8792,
-        "beta_Mkt-RF": -0.0149,
-        "beta_TERM": 0.0181,
-        "months": 520
+        "alpha_ann": -0.0021,
+        "t_alpha": -0.6796,
+        "r2": 0.8427,
+        "beta_Mkt-RF": -0.0164,
+        "beta_TERM": 0.0176,
+        "months": 759
       },
       "Duration timing (note 002)": {
         "alpha_ann": 0.0119,
@@ -289,23 +289,23 @@
     "risk_attribution": {
       "60/40 portfolio": {
         "Mkt-RF": 0.875,
-        "SMB": -0.0,
-        "HML": 0.0,
-        "RMW": 0.0,
-        "CMA": -0.0,
-        "Mom": -0.0,
+        "SMB": 0.0,
+        "HML": -0.0,
+        "RMW": -0.0,
+        "CMA": 0.0,
+        "Mom": 0.0,
         "TERM": 0.125,
         "Idiosyncratic": 0.0
       },
       "Regime factor rotation (note 001)": {
-        "Mkt-RF": 0.0104,
-        "SMB": 0.1246,
-        "HML": 0.0949,
-        "RMW": 0.0372,
-        "CMA": 0.1712,
-        "Mom": 0.4405,
+        "Mkt-RF": 0.0119,
+        "SMB": 0.064,
+        "HML": 0.1261,
+        "RMW": 0.0254,
+        "CMA": 0.145,
+        "Mom": 0.47,
         "TERM": 0.0002,
-        "Idiosyncratic": 0.1208
+        "Idiosyncratic": 0.1573
       },
       "Duration timing (note 002)": {
         "Mkt-RF": -0.0008,

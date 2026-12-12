@@ -2,19 +2,19 @@
   "regressions": {
     "60/40 portfolio": {
       "alpha_ann": 0.0,
-      "t_alpha": 9.7497,
+      "t_alpha": NaN,
       "r2": 1.0,
       "beta_Mkt-RF": 0.6,
       "beta_TERM": 0.4,
       "months": 760
     },
     "Regime factor rotation (note 001)": {
-      "alpha_ann": -0.0059,
-      "t_alpha": -1.619,
-      "r2": 0.8792,
-      "beta_Mkt-RF": -0.0149,
-      "beta_TERM": 0.0181,
-      "months": 520
+      "alpha_ann": -0.0021,
+      "t_alpha": -0.6796,
+      "r2": 0.8427,
+      "beta_Mkt-RF": -0.0164,
+      "beta_TERM": 0.0176,
+      "months": 759
     },
     "Duration timing (note 002)": {
       "alpha_ann": 0.0119,
@@ -28,23 +28,23 @@
   "risk_attribution": {
     "60/40 portfolio": {
       "Mkt-RF": 0.875,
-      "SMB": -0.0,
-      "HML": 0.0,
-      "RMW": 0.0,
-      "CMA": -0.0,
-      "Mom": -0.0,
+      "SMB": 0.0,
+      "HML": -0.0,
+      "RMW": -0.0,
+      "CMA": 0.0,
+      "Mom": 0.0,
       "TERM": 0.125,
       "Idiosyncratic": 0.0
     },
     "Regime factor rotation (note 001)": {
-      "Mkt-RF": 0.0104,
-      "SMB": 0.1246,
-      "HML": 0.0949,
-      "RMW": 0.0372,
-      "CMA": 0.1712,
-      "Mom": 0.4405,
+      "Mkt-RF": 0.0119,
+      "SMB": 0.064,
+      "HML": 0.1261,
+      "RMW": 0.0254,
+      "CMA": 0.145,
+      "Mom": 0.47,
       "TERM": 0.0002,
-      "Idiosyncratic": 0.1208
+      "Idiosyncratic": 0.1573
     },
     "Duration timing (note 002)": {
       "Mkt-RF": -0.0008,
