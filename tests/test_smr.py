@@ -1,0 +1,136 @@
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from smr import stats
+from smr.backtest import run, run_portfolio
+from smr.bonds import bond_returns, modified_duration
+from smr.data import parse_fred_csv, parse_french_csv
+from smr.regimes import classify
+from smr.research import note001, note002
+from smr.signals import above_expanding_median, lag_positions, trend
+
+FIX = Path(__file__).parent / "fixtures"
+IDX = pd.date_range("1960-01-31", periods=720, freq="ME")
+
+
+@pytest.fixture(scope="module")
+def synthetic():
+    rng = np.random.default_rng(0)
+    n = len(IDX)
+    y10 = pd.Series(6 + np.cumsum(rng.normal(0, 0.25, n)), index=IDX).clip(0.5, 15)
+    tb3 = (y10 - 1.2 + rng.normal(0, 0.5, n)).clip(0.05, None)
+    indpro = pd.Series(np.exp(np.cumsum(rng.normal(0.002, 0.01, n))), index=IDX)
+    cpi = pd.Series(np.exp(np.cumsum(rng.normal(0.003, 0.003, n))), index=IDX)
+    cols = ["Mkt-RF", "SMB", "HML", "RMW", "CMA", "Mom"]
+    factors = pd.DataFrame(rng.normal(0.004, 0.035, (n, 6)), index=IDX, columns=cols)
+    return {"y10": y10, "tb3": tb3, "indpro": indpro, "cpi": cpi, "factors": factors}
+
+# ---------- data parsers ----------
+
+
+def test_parse_fred_csv_handles_missing_values():
+    s = parse_fred_csv((FIX / "fred_sample.csv").read_text())
+    assert list(s.round(2)) == [1.51, 0.70]
+
+
+def test_parse_french_reads_monthly_block_only():
+    df = parse_french_csv((FIX / "french_sample.csv").read_text())
+    assert list(df.columns) == ["Mkt-RF", "SMB", "HML", "RF"]
+    assert len(df) == 3
+    assert df.iloc[0]["Mkt-RF"] == pytest.approx(0.0296)
+    assert df.index[0] == pd.Timestamp("1926-07-31")
+
+# ---------- bonds ----------
+
+
+def test_unchanged_yield_returns_one_month_of_coupon():
+    y = pd.Series([4.0, 4.0, 4.0], index=IDX[:3])
+    r = bond_returns(y)
+    assert r.iloc[-1] == pytest.approx(0.04 / 12, abs=1e-12)
+
+
+def test_yield_rise_loses_about_duration_times_change():
+    y = pd.Series([4.0, 5.0], index=IDX[:2])
+    r = bond_returns(y).iloc[-1]
+    expected = -modified_duration(4.0) * 0.01 + 0.04 / 12
+    assert r == pytest.approx(expected, abs=0.006)  # convexity makes the loss smaller
+    assert r > expected
+
+# ---------- signals and no look-ahead ----------
+
+
+def test_trend_sign():
+    up = pd.Series(0.01, index=IDX[:24])
+    assert trend(up, 12).dropna().eq(1).all()
+
+
+def test_strategies_do_not_look_ahead(synthetic):
+    df = note002.build(synthetic["y10"], synthetic["tb3"])
+    base = note002.strategies(df)
+    cut = df.index[400]
+    shocked = df.copy()
+    shocked.loc[shocked.index > cut, ["excess", "slope"]] *= -5
+    after = note002.strategies(shocked)
+    for k in base:
+        pd.testing.assert_series_equal(base[k].loc[:cut], after[k].loc[:cut], check_names=False)
+
+
+def test_lag_positions_shifts_by_one():
+    s = pd.Series([1.0, 0.0, 1.0], index=IDX[:3])
+    assert lag_positions(s).tolist()[1:] == [1.0, 0.0]
+
+
+def test_expanding_median_has_burn_in():
+    x = pd.Series(np.arange(100.0), index=IDX[:100])
+    out = above_expanding_median(x, min_periods=60)
+    assert out.iloc[:59].isna().all() and out.iloc[60:].eq(1).all()
+
+# ---------- regimes ----------
+
+
+def test_regimes_use_lagged_data(synthetic):
+    reg = classify(synthetic["indpro"], synthetic["cpi"])
+    assert set(reg.unique()) <= {"Goldilocks", "Reflation", "Stagflation", "Deflation"}
+    cpi2 = synthetic["cpi"].copy()
+    cpi2.iloc[-1] *= 2  # a shock in the last month cannot change that month's regime
+    reg2 = classify(synthetic["indpro"], cpi2)
+    assert reg.iloc[-1] == reg2.iloc[-1]
+
+# ---------- backtest and statistics ----------
+
+
+def test_costs_charged_on_turnover():
+    r = pd.Series([0.01, 0.01, 0.01], index=IDX[:3])
+    p = pd.Series([1.0, 0.0, 1.0], index=IDX[:3])
+    out = run(r, p, cost_bps=10)
+    assert out["turnover"].tolist() == [1.0, 1.0, 1.0]
+    assert out["net"].sum() == pytest.approx(0.02 - 0.003)
+
+
+def test_portfolio_backtest_equal_weight():
+    r = pd.DataFrame({"a": [0.01, 0.02], "b": [0.03, 0.0]}, index=IDX[:2])
+    w = pd.DataFrame(0.5, index=r.index, columns=r.columns)
+    out = run_portfolio(r, w, cost_bps=0)
+    assert out["net"].tolist() == pytest.approx([0.02, 0.01])
+
+
+def test_deflated_sharpe_penalises_many_trials():
+    r = pd.Series(np.random.default_rng(1).normal(0.005, 0.03, 600))
+    trials = list(np.random.default_rng(2).normal(0.05, 0.05, 50))
+    assert stats.deflated_sharpe(r, trials) < stats.probabilistic_sharpe(r)
+    assert 0 <= stats.deflated_sharpe(r, trials) <= 1
+
+# ---------- end-to-end on synthetic data ----------
+
+
+def test_notes_run_end_to_end(synthetic, tmp_path):
+    out1 = note001.run(synthetic["factors"], synthetic["indpro"], synthetic["cpi"], tmp_path)
+    out2 = note002.run_note(synthetic["y10"], synthetic["tb3"], synthetic["factors"]["Mkt-RF"],
+                            tmp_path)
+    assert out1["n_variants_tried"] == 6 and out2["n_variants_tried"] == 7
+    for f in ["results/001/summary.md", "results/002/summary.md", "docs/001_factor_regimes.png",
+              "docs/002_duration_timing.png", "docs/002_stock_bond_correlation.png"]:
+        assert (tmp_path / f).exists(), f
