@@ -54,6 +54,9 @@ def regress(y: pd.Series, factors: pd.DataFrame, lags: int | None = None) -> Fac
     lags = lags if lags is not None else int(np.floor(4 * (len(df) / 100) ** (2 / 9)))
     se = np.sqrt(np.diag(_newey_west_cov(X, resid, lags)))
     tss = np.sum((yv - yv.mean()) ** 2)
+    exact = np.sum(resid**2) < 1e-12 * tss  # y is an exact combination of the factors
+    if exact:
+        se = np.full_like(se, np.nan)
     return FactorFit(
         alpha=float(coef[0]),
         betas=pd.Series(coef[1:], index=factors.columns),

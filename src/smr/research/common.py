@@ -33,7 +33,7 @@ def md_table(df: pd.DataFrame, fmt: dict[str, str] | None = None, index: bool = 
         for c in cols:
             v = row[c]
             f = fmt.get(c)
-            cells.append(f.format(v) if f and pd.notna(v) else ("" if pd.isna(v) else str(v)))
+            cells.append(f.format(v) if f and pd.notna(v) else ("n/a" if pd.isna(v) else str(v)))
         lines.append("| " + " | ".join(cells) + " |")
     return "\n".join(lines)
 

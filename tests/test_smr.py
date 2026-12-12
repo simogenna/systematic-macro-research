@@ -165,3 +165,28 @@ def test_pipeline_end_to_end_offline(synthetic, tmp_path, monkeypatch):
     assert (tmp_path / "docs" / "003_risk_attribution.png").exists()
     attrib = out["note003"]["risk_attribution"]["60/40 portfolio"]
     assert sum(attrib.values()) == pytest.approx(1.0, abs=1e-3)
+
+
+def test_incomplete_month_dropped_for_daily_series_only():
+    from smr.data import drop_incomplete_month
+    daily = pd.Series(1.0, index=pd.bdate_range("2026-10-01", "2026-12-11"))
+    out = drop_incomplete_month(daily, pd.Timestamp("2026-12-13"))
+    assert out.index[-1] == pd.Timestamp("2026-11-30")
+    monthly = pd.Series(1.0, index=pd.date_range("2024-01-01", "2026-12-01", freq="MS"))
+    assert len(drop_incomplete_month(monthly, pd.Timestamp("2026-12-13"))) == len(monthly)
+
+
+def test_regime_rotation_has_no_missing_months(synthetic):
+    reg = classify(synthetic["indpro"], synthetic["cpi"])
+    rets = synthetic["factors"][note001.FACTORS].loc[reg.index]
+    w = note001.regime_weights(rets, reg, min_obs=60)
+    assert len(w) == len(rets) - 1
+    assert np.allclose(w.sum(axis=1), 1.0)
+
+
+def test_exact_fit_has_undefined_t_stats():
+    from smr.factor_models import regress
+    rng = np.random.default_rng(4)
+    F = pd.DataFrame(rng.normal(0, 0.04, (200, 2)), columns=["a", "b"])
+    fit = regress(0.6 * F["a"] + 0.4 * F["b"], F)
+    assert np.isnan(fit.t_alpha) and fit.r2 == pytest.approx(1.0)

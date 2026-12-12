@@ -53,7 +53,11 @@ def equality_pvalues(returns: pd.DataFrame, regime: pd.Series) -> pd.Series:
 
 def regime_weights(returns: pd.DataFrame, regime: pd.Series, min_obs: int = 36,
                    scheme: str = "sharpe") -> pd.DataFrame:
-    """Weights for month t using returns up to t-1 and the regime known at t."""
+    """Weights for month t using returns up to t-1 and the regime known at t.
+
+    Until a regime has `min_obs` past months the portfolio stays equal-weight,
+    so the rotation only departs from the static mix when it has evidence.
+    """
     df = returns.join(regime, how="inner")
     w = pd.DataFrame(np.nan, index=df.index, columns=returns.columns)
     eq = np.full(len(returns.columns), 1 / len(returns.columns))
@@ -62,6 +66,7 @@ def regime_weights(returns: pd.DataFrame, regime: pd.Series, min_obs: int = 36,
         past = df.iloc[:i]
         past = past.loc[past.regime == reg, returns.columns]
         if len(past) < min_obs:
+            w.iloc[i] = eq
             continue
         sr = (past.mean() / past.std(ddof=1)).to_numpy()
         if scheme == "sharpe":

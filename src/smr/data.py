@@ -50,9 +50,18 @@ def fred(series: str) -> pd.Series:
     return s
 
 
+def drop_incomplete_month(s: pd.Series, today: pd.Timestamp | None = None) -> pd.Series:
+    """Drop the current calendar month from a daily series: it is not finished."""
+    today = pd.Timestamp.today().normalize() if today is None else today
+    daily = len(s) > 30 and s.index.to_series().diff().median() <= pd.Timedelta(days=5)
+    if daily and s.index[-1].to_period("M") == today.to_period("M"):
+        return s[s.index.to_period("M") < today.to_period("M")]
+    return s
+
+
 def fred_monthly(series: str, how: str = "last") -> pd.Series:
-    """FRED series resampled to month-end."""
-    s = fred(series)
+    """FRED series resampled to month-end, excluding any unfinished month."""
+    s = drop_incomplete_month(fred(series))
     out = getattr(s.resample("ME"), how)()
     out.name = series
     return out

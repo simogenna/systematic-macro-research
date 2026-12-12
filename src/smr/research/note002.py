@@ -29,7 +29,7 @@ from smr.research.common import GREY, INK, ORANGE, PLUM, RED, TEAL, md_table, ou
 from smr.signals import above_expanding_median, lag_positions, trend
 
 PERIODS = {
-    "1962-1981 rising rates": ("1962-01-01", "1981-12-31"),
+    "Start-1981 rising rates": ("1962-01-01", "1981-12-31"),
     "1982-2020 falling rates": ("1982-01-01", "2020-12-31"),
     "2021-today": ("2021-01-01", "2100-01-01"),
 }
