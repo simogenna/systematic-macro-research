@@ -20,6 +20,19 @@ charts. The numbers in [`results/`](results) are never typed by hand.
 | 002 | Can US Treasury duration be timed with trend and curve slope, and does duration still hedge equities? | Fixed income | [note](notes/002-duration-timing.md) | [tables](results/002/summary.md) |
 | 003 | Alpha or beta? How much of each strategy's return and risk is explained by known factors | Cross-asset | [note](notes/003-alpha-or-beta-risk-attribution.md) | [tables](results/003/summary.md) |
 
+## Findings so far
+
+- **Factor rotation by macro regime does not pay.** Factor premia differ across growth and
+  inflation regimes (equities struggle when inflation is high, value shines in reflation),
+  but a rotation built on this matches the return of a static mix with more risk, and shows
+  no alpha against the factors it trades.
+- **Duration timing works as risk management.** Trend and curve slope double the Sharpe
+  ratio of a passive 10-year Treasury position since 1967, cut the worst drawdown from 45%
+  to 12% and earn a timing alpha of 1.2% a year (t = 2.9). It did not help after 2021.
+- **Bonds no longer hedge equities reliably.** The stock-bond correlation, negative from
+  2000 to 2020, has been positive since 2021, as it was before 2000.
+- **A 60/40 portfolio is about 90% equity risk.**
+
 ## Research standards
 
 Every note follows the same rules, because most backtests that look good are the product
@@ -51,7 +64,7 @@ of the search, not of the signal:
 
 ```bash
 pip install -e ".[dev]"
-pytest -q                  # 15 offline tests, including a full pipeline run on synthetic data
+pytest -q                  # 18 offline tests, including a full pipeline run on synthetic data
 python -m smr.pipeline     # downloads public data and regenerates results/ and docs/
 ```
 
