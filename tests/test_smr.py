@@ -134,3 +134,34 @@ def test_notes_run_end_to_end(synthetic, tmp_path):
     for f in ["results/001/summary.md", "results/002/summary.md", "docs/001_factor_regimes.png",
               "docs/002_duration_timing.png", "docs/002_stock_bond_correlation.png"]:
         assert (tmp_path / f).exists(), f
+
+# ---------- factor models and risk attribution ----------
+
+
+def test_regression_recovers_alpha_and_betas():
+    from smr.factor_models import regress, risk_attribution
+    rng = np.random.default_rng(3)
+    F = pd.DataFrame(rng.normal(0, 0.04, (3000, 2)), index=pd.RangeIndex(3000), columns=["a", "b"])
+    y = 0.002 + 0.8 * F["a"] - 0.3 * F["b"] + rng.normal(0, 0.01, 3000)
+    fit = regress(y, F)
+    assert fit.alpha == pytest.approx(0.002, abs=0.0005)
+    assert fit.betas["a"] == pytest.approx(0.8, abs=0.02)
+    assert fit.betas["b"] == pytest.approx(-0.3, abs=0.02)
+    assert fit.t_alpha > 3
+    shares = risk_attribution(y, F, fit)
+    assert shares.sum() == pytest.approx(1.0, abs=1e-9)
+    assert shares["Idiosyncratic"] == pytest.approx(1 - fit.r2, abs=1e-9)
+
+
+def test_pipeline_end_to_end_offline(synthetic, tmp_path, monkeypatch):
+    from smr import data, pipeline
+    series = {"INDPRO": synthetic["indpro"], "CPIAUCSL": synthetic["cpi"],
+              "DGS10": synthetic["y10"], "TB3MS": synthetic["tb3"]}
+    monkeypatch.setattr(data, "equity_factors", lambda: synthetic["factors"])
+    monkeypatch.setattr(data, "fred_monthly", lambda s, how="last": series[s])
+    out = pipeline.main(str(tmp_path))
+    assert set(out) >= {"note001", "note002", "note003"}
+    assert (tmp_path / "results" / "summary.json").exists()
+    assert (tmp_path / "docs" / "003_risk_attribution.png").exists()
+    attrib = out["note003"]["risk_attribution"]["60/40 portfolio"]
+    assert sum(attrib.values()) == pytest.approx(1.0, abs=1e-3)

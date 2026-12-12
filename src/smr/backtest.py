@@ -10,7 +10,7 @@ def run(returns: pd.Series, positions: pd.Series, cost_bps: float = 2.0) -> pd.D
 
     Returns a DataFrame with gross, cost and net return, position and turnover.
     """
-    df = pd.concat({"ret": returns, "pos": positions}, axis=1).dropna()
+    df = pd.concat({"ret": returns, "pos": positions}, axis=1, sort=True).dropna()
     turnover = df["pos"].diff().abs().fillna(df["pos"].abs())
     gross = df["pos"] * df["ret"]
     cost = turnover * cost_bps / 1e4

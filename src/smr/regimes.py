@@ -36,6 +36,6 @@ def classify(growth_level: pd.Series, price_level: pd.Series,
     """Return a monthly Series of regime labels."""
     g = above_expanding_median(yoy(growth_level), min_periods).shift(publication_lag)
     p = above_expanding_median(yoy(price_level), min_periods).shift(publication_lag)
-    df = pd.concat({"g": g, "p": p}, axis=1).dropna()
+    df = pd.concat({"g": g, "p": p}, axis=1, sort=True).dropna()
     return pd.Series([SHORT[LABELS[(row.g, row.p)]] for row in df.itertuples()],
                      index=df.index, name="regime")

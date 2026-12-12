@@ -36,7 +36,7 @@ PERIODS = {
 
 
 def build(dgs10: pd.Series, tb3: pd.Series) -> pd.DataFrame:
-    df = pd.concat({"y10": dgs10, "tb3": tb3}, axis=1).dropna()
+    df = pd.concat({"y10": dgs10, "tb3": tb3}, axis=1, sort=True).dropna()
     df["bond"] = bond_returns(df["y10"])
     df["cash"] = df["tb3"].shift(1) / 100 / 12  # bill yield known at the start of the month
     df["excess"] = df["bond"] - df["cash"]
@@ -93,7 +93,7 @@ def run_note(dgs10: pd.Series, tb3: pd.Series, equity_excess: pd.Series, root=No
     }
 
     # stock-bond correlation (CIO view: does duration still hedge equities?)
-    sb = pd.concat({"eq": equity_excess, "bd": df["excess"]}, axis=1).dropna()
+    sb = pd.concat({"eq": equity_excess, "bd": df["excess"]}, axis=1, sort=True).dropna()
     corr36 = sb["eq"].rolling(36).corr(sb["bd"])
 
     net.to_csv(res_dir / "strategy_returns.csv")
